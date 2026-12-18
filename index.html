@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsha K N — Portfolio</title>
+<style>
+  :root{
+    --bg:#0b0e14;
+    --bg-soft:#11151f;
+    --card:#151a26;
+    --border:#232a3b;
+    --text:#e6e9f0;
+    --muted:#8891a7;
+    --accent:#5eead4;
+    --accent2:#60a5fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-weight:700;letter-spacing:0.5px;color:var(--text);font-size:18px;}
+  .logo span{color:var(--accent);}
+  .navlinks{display:flex;gap:28px;}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}
+  .navlinks a:hover{color:var(--accent);}
+  @media (max-width:700px){.navlinks{display:none;}}
+
+  /* HERO */
+  header.hero{
+    padding:100px 0 80px;
+    background:radial-gradient(circle at 20% 20%, rgba(94,234,212,0.08), transparent 40%),
+               radial-gradient(circle at 80% 0%, rgba(96,165,250,0.08), transparent 40%);
+  }
+  .eyebrow{
+    display:inline-block;color:var(--accent);font-size:13px;font-weight:600;
+    letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;
+    border:1px solid rgba(94,234,212,0.3);padding:5px 12px;border-radius:999px;
+  }
+  h1{font-size:46px;font-weight:800;line-height:1.15;margin-bottom:16px;}
+  h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{color:var(--muted);font-size:18px;max-width:640px;margin-bottom:30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;font-size:14px;
+    text-decoration:none;transition:transform .15s, opacity .15s;
+  }
+  .btn-primary{background:var(--accent);color:#0b0e14;}
+  .btn-outline{border:1px solid var(--border);color:var(--text);}
+  .btn:hover{transform:translateY(-2px);opacity:0.92;}
+
+  section{padding:70px 0;border-top:1px solid var(--border);}
+  .section-title{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+  .section-heading{font-size:30px;font-weight:700;margin-bottom:36px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;}
+  .about-grid p{color:var(--muted);margin-bottom:16px;}
+  .info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;height:fit-content;}
+  .info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+  .info-row:last-child{border-bottom:none;}
+  .info-row span:first-child{color:var(--muted);}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;}
+  .skill-card h3{font-size:15px;margin-bottom:12px;color:var(--accent2);}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--bg-soft);border:1px solid var(--border);color:var(--text);font-size:12.5px;padding:5px 10px;border-radius:6px;}
+
+  /* PROJECTS */
+  .proj{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:22px;}
+  .proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:10px;}
+  .proj h3{font-size:19px;}
+  .status{font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+  .status.live{background:rgba(94,234,212,0.12);color:var(--accent);border:1px solid rgba(94,234,212,0.3);}
+  .status.progress{background:rgba(96,165,250,0.12);color:var(--accent2);border:1px solid rgba(96,165,250,0.3);}
+  .status.flagship{background:rgba(250,204,21,0.12);color:#facc15;border:1px solid rgba(250,204,21,0.3);}
+  .proj p{color:var(--muted);font-size:14.5px;margin-bottom:14px;}
+  .proj-links a{color:var(--accent2);font-size:13.5px;text-decoration:none;margin-right:18px;font-weight:600;}
+  .proj-links a:hover{text-decoration:underline;}
+
+  /* EXPERIENCE / EDUCATION */
+  .timeline-item{padding-left:24px;border-left:2px solid var(--border);position:relative;padding-bottom:30px;}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 4px rgba(94,234,212,0.15);
+  }
+  .timeline-item h3{font-size:17px;margin-bottom:4px;}
+  .timeline-item .meta{color:var(--accent2);font-size:13.5px;font-weight:600;margin-bottom:8px;}
+  .timeline-item p{color:var(--muted);font-size:14.5px;}
+
+  /* HOBBIES */
+  .hobby-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .hobby-chip{background:var(--card);border:1px solid var(--border);padding:10px 16px;border-radius:999px;font-size:14px;color:var(--text);}
+
+  /* CONTACT */
+  .contact-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:46px;text-align:center;}
+  .contact-box h2{font-size:28px;margin-bottom:12px;}
+  .contact-box p{color:var(--muted);margin-bottom:26px;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Harsha<span>KN</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">ADAS Validation Engineer → Aspiring AI/ML Engineer</div>
+    <h1>Hi, I'm Harsha K N.<br><span class="grad">Validating today's ADAS systems, building toward tomorrow's AI.</span></h1>
+    <p class="lead">ADAS Application & Calibration Engineer validating and calibrating Level-2 features — LCS, LKA, ACC, AEB, HBA, HWA, ELK — and automating validation workflows with Python. Pursuing an MTech in AI/Data Science and building toward a career in AI/ML engineering, with a strong interest in self-driving systems. Based in Bengaluru, India.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-title">About</div>
+    <h2 class="section-heading">Where cars and AI meet</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm an Associate Engineer (ADAS Application & Calibration) at HL Klemove India Tech Center, where I validate and calibrate Level-2 ADAS features — Lane Centering Support (LCS), Lane Keep Assist (LKA), Adaptive Cruise Control (ACC), Autonomous Emergency Braking (AEB), High Beam Assist (HBA), Highway Assist (HWA), and Emergency Lane Keeping (ELK) — across TATA Motors and Mahindra vehicle platforms. Alongside the core validation work, I build Python automation to speed up and standardize test execution.</p>
+        <p>I'm an aspiring AI/ML Engineer, building that side of my profile through a work-integrated MTech in Data Science & AI at PES University, Bengaluru, and through self-driven projects — CAN-IDS and ThreatSight — that I've taken from prototype through to deployment.</p>
+        <p>Longer-term, I'm drawn to self-driving systems and the AI skill set behind them — agentic AI, LLM/RAG evaluation, fine-tuning, and RLHF — and I'm actively building toward that rather than claiming it as current expertise.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-row"><span>Location</span><span>Bengaluru, India</span></div>
+        <div class="info-row"><span>Role</span><span>ADAS Application & Calibration Engineer</span></div>
+        <div class="info-row"><span>Company</span><span>HL Klemove</span></div>
+        <div class="info-row"><span>Experience</span><span>~2 years</span></div>
+        <div class="info-row"><span>Education</span><span>MTech, Data Science & AI — PES University</span></div>
+        <div class="info-row"><span>Focus</span><span>ADAS Validation + Automation; Aspiring AI/ML Engineer</span></div>
+        <div class="info-row"><span>GitHub</span><span>github.com/harshakn061101</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-title">Skills</div>
+    <h2 class="section-heading">What I work with</h2>
+    <h3 style="font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:700;">Current — ADAS Validation & Automation</h3>
+    <div class="skills-grid" style="margin-bottom:36px;">
+      <div class="skill-card">
+        <h3>ADAS Feature Validation</h3>
+        <div class="tags">
+          <span class="tag">LCS</span><span class="tag">LKA</span><span class="tag">ACC</span>
+          <span class="tag">AEB</span><span class="tag">HBA</span><span class="tag">HWA</span><span class="tag">ELK</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Python Test Automation</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">CAN Bus Logging</span>
+          <span class="tag">Automated Validation Scripts</span><span class="tag">Test Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:700;">Building Toward — AI/ML Engineering</h3>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>ML Engineering & Deployment</h3>
+        <div class="tags">
+          <span class="tag">PyTorch</span><span class="tag">LSTM Autoencoders</span><span class="tag">FastAPI</span>
+          <span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">MLflow</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Agentic AI & LLMs</h3>
+        <div class="tags">
+          <span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">LLM/RAG Evaluation</span>
+          <span class="tag">Fine-tuning (learning)</span><span class="tag">RLHF (learning)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Computer Vision (learning)</h3>
+        <div class="tags">
+          <span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">Vision-Language Models</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-title">Projects</div>
+    <h2 class="section-heading">Selected work</h2>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>CO-PILOT — Context-Aware ADAS Voice Co-Pilot</h3>
+        <span class="status progress">MTech Flagship · In Development</span>
+      </div>
+      <p>My MTech flagship project: designing an in-vehicle AI co-pilot that would read ADAS signals (LKA, LCS, ACC, AEB, HWA and more) and generate dynamic, spoken explanations of system behavior — instead of fixed alert tones. The planned architecture is edge-first, using a small quantized on-device LLM with safety-bounded, template-guided generation working from structured event summaries rather than raw CAN logs. The idea reached the HL Eureka 2026 company-wide final round as one of the top submissions; a simulation-level build is currently in progress.</p>
+      <div class="proj-links"><a href="#">Case study →</a></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>CAN-IDS — CAN Bus Intrusion Detection</h3>
+        <span class="status live">Live & Deployed</span>
+      </div>
+      <p>An LSTM Autoencoder that detects anomalous / malicious traffic on the vehicle's CAN bus, reaching 98.6% F1 on DoS-style attacks. Fully productionized: FastAPI REST API, Dockerized, deployed with CI/CD via GitHub Actions, drift monitoring with Evidently, and experiment tracking with MLflow. A live browser console lets anyone upload a raw CAN log and get real precision/recall/F1 back from the model.</p>
+      <div class="proj-links">
+        <a href="https://harshakn061101.github.io/CAN-IDS" target="_blank">Live demo →</a>
+        <a href="https://github.com/harshakn061101" target="_blank">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>ThreatSight — Agentic CVE Risk Assessment</h3>
+        <span class="status live">Live & Deployed</span>
+      </div>
+      <p>A 5-agent LangGraph pipeline that ingests CVE/CISA KEV data and produces risk-prioritized, faithfulness-checked security assessments — hybrid Qdrant + BM25 + RRF retrieval, a self-checking Critic agent, and RAGAS faithfulness scoring (0.96 on a real end-to-end scan). Originally built for HL Eureka 2026, now a continued open-source project.</p>
+      <div class="proj-links"><a href="https://github.com/harshakn061101/Threatsight" target="_blank">GitHub →</a></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>What-If Drive — Counterfactual Road-Scene Editor</h3>
+        <span class="status progress">In Progress</span>
+      </div>
+      <p>A vision-AI tool that edits real Indian-road dashcam frames to show "what if" scenarios — adding or removing objects, changing weather or lighting — using YOLO + SAM for scene understanding and diffusion inpainting for the edit, verified with automated checks and a VLM-as-judge. Built on self-collected ride footage.</p>
+      <div class="proj-links"><a href="#">In development →</a></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>Indian-Road VLM Benchmark</h3>
+        <span class="status progress">In Progress</span>
+      </div>
+      <p>A benchmark and small fine-tuned vision-language model for reasoning about Indian road scenes — a domain current VLMs handle poorly — built on personally collected ride footage, with an eye toward fusing thermal + RGB data for more robust detection in low-visibility conditions.</p>
+      <div class="proj-links"><a href="#">In development →</a></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>Dashcam Scene-Narrator</h3>
+        <span class="status progress">In Progress</span>
+      </div>
+      <p>A vision-language model that narrates driving scenes from dashcam footage in plain spoken language — built as the perception layer that will eventually feed CO-PILOT's voice explanations, extending it from structured ADAS events to open-ended visual understanding.</p>
+      <div class="proj-links"><a href="#">In development →</a></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>Student Mental Health Score Predictor</h3>
+        <span class="status live">Shipped</span>
+      </div>
+      <p>A full-stack ML application predicting a student mental health score from lifestyle and academic inputs — FastAPI backend serving a trained model, with a vanilla HTML/CSS/JS frontend.</p>
+      <div class="proj-links"><a href="https://github.com/harshakn061101/Mental_Health_Score" target="_blank">GitHub →</a></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-title">Experience & Education</div>
+    <h2 class="section-heading">Background</h2>
+
+    <div class="timeline-item">
+      <h3>Associate Engineer — ADAS Application & Calibration</h3>
+      <div class="meta">HL Klemove India Tech Center · Bengaluru</div>
+      <p>~2 years calibrating and validating Level-2 ADAS features (LKA, LCS, ACC) across TATA Motors and Mahindra vehicle platforms — translating raw vehicle and CAN bus data into tuned, production-ready driver-assist behavior.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>MTech, Data Science & Artificial Intelligence</h3>
+      <div class="meta">PES University · Work-Integrated Program</div>
+      <p>Pursuing a work-integrated master's focused on applied AI/ML, with a flagship project (CO-PILOT) and a mini-project (CAN-IDS) both built around automotive AI applications.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-title">Outside Work</div>
+    <h2 class="section-heading">A few other things</h2>
+    <div class="hobby-row">
+      <div class="hobby-chip">🏍️ Rides a KTM 250 Duke</div>
+      <div class="hobby-chip">🎬 Edits video in DaVinci Resolve</div>
+      <div class="hobby-chip">📈 Follows Indian equities & small-caps</div>
+      <div class="hobby-chip">♟️ Built a chess engine (negamax) as a side build</div>
+      <div class="hobby-chip">🎥 Shoots on a DJI Osmo 360</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's talk</h2>
+      <p>Open to AI/ML and ADAS-AI hybrid roles — reach out through any of these.</p>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+        <a href="https://github.com/harshakn061101" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="#" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Harsha K N. Built with intent, one project at a time.
+</footer>
+
+</body>
+</html>
